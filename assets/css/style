@@ -1,0 +1,584 @@
+:root {
+    --primary: #0f1f5c;        /* Biru Korporat KTMB */
+    --primary-mid: #1d3587;    /* Biru Pertengahan */
+    --primary-light: #2b4cb8;
+    --accent: #f59e0b;         /* Emas Aksen KTMB */
+    --accent-hover: #d97706;
+    --bg-light: #f4f7fb;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --shadow: 0 12px 30px -6px rgba(15, 31, 92, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   1. NAVBAR & LOGO KTMB
+   ========================================= */
+.navbar {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(15, 31, 92, 0.05);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 78px;
+    gap: 24px;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 1.45rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    font-weight: 800;
+}
+
+.logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.logo strong {
+    color: var(--accent);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    color: var(--primary);
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-collapse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 24px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 6px 2px;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+    border-bottom-color: var(--accent);
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* PROFILE PILL DI SEBELAH KANAN */
+.user-profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    background: #eef2ff;
+    color: var(--primary);
+    border: 1.5px solid #c7d2fe;
+    padding: 7px 15px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+}
+
+.user-profile-pill:hover,
+.user-profile-pill.active-pill {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.btn-admin-nav {
+    text-decoration: none;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #fcd34d;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    transition: all 0.2s;
+}
+
+.btn-admin-nav:hover {
+    background: var(--accent);
+    color: var(--text-dark);
+}
+
+.btn-outline {
+    text-decoration: none;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary {
+    text-decoration: none;
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
+.btn-sm {
+    padding: 7px 14px;
+    font-size: 0.86rem;
+}
+
+/* =========================================
+   2. HERO SECTION DENGAN GAMBAR LATAR KTMB
+   ========================================= */
+.hero {
+    background-color: #0b1644;
+    background-image: 
+        linear-gradient(135deg, rgba(11, 22, 68, 0.86) 0%, rgba(29, 53, 135, 0.78) 100%),
+        url('../images/ktmb-hero.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--white);
+    padding: 85px 0 110px;
+    position: relative;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 44px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+}
+
+.hero-content h1 {
+    font-size: 2.85rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero-content p {
+    font-size: 1.12rem;
+    color: #e2e8f0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* SEARCH TICKET CARD */
+.search-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(11, 22, 68, 0.25);
+    border-top: 4px solid var(--accent);
+    color: var(--text-dark);
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(15, 31, 92, 0.1);
+}
+
+.btn-search {
+    background: var(--accent);
+    color: var(--text-dark);
+    border: none;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    height: 47px;
+    width: 100%;
+}
+
+.btn-search:hover {
+    background: var(--accent-hover);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   3. SERVICES SECTION
+   ========================================= */
+.services {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 46px;
+}
+
+.section-header h2 {
+    font-size: 2.05rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 32px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-top-color: var(--accent);
+}
+
+.service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+}
+
+.service-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.service-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.service-link:hover {
+    color: var(--accent-hover);
+}
+
+/* =========================================
+   4. FOOTER
+   ========================================= */
+.footer {
+    background: #091133;
+    color: #94a3b8;
+    padding-top: 50px;
+    border-top: 4px solid var(--accent);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.footer-brand h3 {
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.footer-brand strong {
+    color: var(--accent);
+}
+
+.footer-brand p {
+    max-width: 360px;
+    font-size: 0.9rem;
+}
+
+.footer-links h4 {
+    color: var(--white);
+    margin-bottom: 14px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   5. REQUIRED ASTERISK (*) & PASSWORD EYE TOGGLE
+   ========================================= */
+.req {
+    color: #dc2626;
+    font-weight: 800;
+    margin-left: 3px;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 44px !important;
+}
+
+.toggle-pw-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #64748b;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.toggle-pw-btn:hover {
+    color: var(--primary);
+    background: #f1f5f9;
+}
+
+/* =========================================
+   6. RESPONSIVE (TELEFON / TABLET)
+   ========================================= */
+@media (max-width: 960px) {
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .nav-collapse {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        gap: 14px;
+    }
+
+    .nav-collapse.open {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 0;
+        gap: 6px;
+    }
+
+    .nav-links a {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border-bottom: none;
+    }
+
+    .nav-links a.active {
+        background: #eef2ff;
+    }
+
+    .nav-auth {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 10px;
+        border-top: 1px solid #f1f5f9;
+        gap: 8px;
+    }
+
+    .user-profile-pill,
+    .btn-admin-nav,
+    .nav-auth .btn-outline,
+    .nav-auth .btn-primary {
+        justify-content: center;
+        text-align: center;
+        padding: 10px 14px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 0 70px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.95rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
